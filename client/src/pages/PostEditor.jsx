@@ -5,7 +5,6 @@ import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
-
 import API from "../api/axios";
 import Navbar from "../components/layout/Navbar";
 
@@ -21,12 +20,11 @@ const PostEditor = () => {
     const [tags, setTags] = useState("");
     const [status, setStatus] = useState("draft");
 
-    const [showPreview, setShowPreview] = useState(false);
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(isEditing);
     const [error, setError] = useState("");
 
-    // Load existing article
+    // Fetch existing article
     useEffect(() => {
         if (!isEditing) return;
 
@@ -57,7 +55,7 @@ const PostEditor = () => {
                 );
 
             } catch (err) {
-                console.error("Fetch article error:", err);
+                console.error(err);
                 setError("Unable to load article.");
             } finally {
                 setFetching(false);
@@ -67,15 +65,20 @@ const PostEditor = () => {
         fetchPost();
     }, [id, isEditing]);
 
-    // Create or update article
+    // Save article
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!title.trim() || !content.trim()) {
+            setError("Please enter both article title and content.");
+            return;
+        }
 
         setLoading(true);
         setError("");
 
         const postData = {
-            title,
+            title: title.trim(),
             content,
             coverImage,
             tags: tags
@@ -95,7 +98,7 @@ const PostEditor = () => {
             navigate("/dashboard");
 
         } catch (err) {
-            console.error("Save article error:", err);
+            console.error(err);
 
             setError(
                 err.response?.data?.message ||
@@ -106,12 +109,10 @@ const PostEditor = () => {
         }
     };
 
-    // Loading screen
     if (fetching) {
         return (
-            <div className="min-h-screen bg-gray-50">
+            <div className="min-h-screen bg-slate-50">
                 <Navbar />
-
                 <p className="text-center py-20 text-gray-500">
                     Loading article...
                 </p>
@@ -124,7 +125,7 @@ const PostEditor = () => {
 
             <Navbar />
 
-            <main className="max-w-5xl mx-auto px-5 py-10">
+            <main className="max-w-7xl mx-auto px-5 py-10">
 
                 {/* HEADER */}
                 <div className="mb-8">
@@ -143,10 +144,9 @@ const PostEditor = () => {
 
                 </div>
 
-                {/* EDITOR FORM */}
                 <form
                     onSubmit={handleSubmit}
-                    className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm"
+                    className="bg-white border border-gray-200 rounded-2xl p-5 md:p-8 shadow-sm"
                 >
 
                     {/* TITLE */}
@@ -185,7 +185,7 @@ const PostEditor = () => {
                     </div>
 
                     {/* TAGS */}
-                    <div className="mb-6">
+                    <div className="mb-8">
 
                         <label className="block font-semibold mb-2">
                             Tags
@@ -195,7 +195,7 @@ const PostEditor = () => {
                             type="text"
                             value={tags}
                             onChange={(e) => setTags(e.target.value)}
-                            placeholder="React, JavaScript, Web Development"
+                            placeholder="React, JavaScript, MongoDB"
                             className="w-full border border-gray-300 rounded-xl p-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                         />
 
@@ -205,193 +205,180 @@ const PostEditor = () => {
 
                     </div>
 
-                    {/* MARKDOWN EDITOR */}
-                    <div className="mb-6">
+                    {/* EDITOR HEADER */}
+                    <div className="mb-4 flex flex-wrap justify-between items-center gap-3">
 
-                        <div className="flex flex-wrap justify-between items-center gap-3 mb-3">
+                        <div>
+                            <h2 className="text-xl font-bold text-gray-900">
+                                Markdown Editor
+                            </h2>
 
-                            <div>
-
-                                <label className="font-semibold">
-                                    Article Content (Markdown)
-                                </label>
-
-                                <p className="text-xs text-gray-400 mt-1">
-                                    Write using Markdown formatting.
-                                </p>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={() => setShowPreview(!showPreview)}
-                                className="bg-blue-50 text-blue-700 px-5 py-2 rounded-lg font-semibold hover:bg-blue-100 transition"
-                            >
-                                {showPreview ? "← Edit Content" : "Preview →"}
-                            </button>
-
+                            <p className="text-sm text-gray-500 mt-1">
+                                Write on the left and see your live preview on the right.
+                            </p>
                         </div>
 
-                        {!showPreview ? (
+                        <span className="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                            ● Live Preview
+                        </span>
+
+                    </div>
+
+                    {/* SPLIT SCREEN EDITOR */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
+
+                        {/* LEFT EDITOR */}
+                        <div className="border border-gray-200 rounded-xl overflow-hidden">
+
+                            <div className="bg-gray-900 text-white px-4 py-3 flex justify-between items-center">
+
+                                <span className="font-semibold text-sm">
+                                    ✍️ Write Markdown
+                                </span>
+
+                                <span className="text-xs text-gray-400">
+                                    Editor
+                                </span>
+
+                            </div>
 
                             <textarea
                                 value={content}
                                 onChange={(e) => setContent(e.target.value)}
-                                placeholder={`# My Article
+                                placeholder={`# Introduction
 
 Write your article here...
 
-## Introduction
+## Getting Started
 
-Start writing your ideas.
+Welcome developers!
+
+**Bold text**
+
+*Italic text*
 
 - First point
 - Second point
 
-**Bold text**
+> Important information
 
 \`Inline code\`
 
 \`\`\`javascript
-console.log("Hello Developers!");
+function hello() {
+    console.log("Hello Developers!");
+}
 \`\`\`
 `}
-                                rows="18"
-                                className="w-full border border-gray-300 rounded-xl p-5 font-mono text-sm leading-7 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 resize-y"
-                                required
+                                className="w-full min-h-125 p-5 font-mono text-sm leading-7 outline-none resize-y text-gray-800"
+                                spellCheck="false"
                             />
 
-                        ) : (
+                            <div className="bg-gray-50 border-t px-4 py-2 text-xs text-gray-500">
+                                Markdown supported | {content.length} characters
+                            </div>
 
-                            <div className="min-h-80 border border-gray-200 rounded-xl p-6 md:p-8 bg-white">
+                        </div>
 
-                                <div className="mb-6 pb-4 border-b border-gray-100">
+                        {/* RIGHT LIVE PREVIEW */}
+                        <div className="border border-gray-200 rounded-xl overflow-hidden">
 
-                                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                                        Article Preview
-                                    </span>
+                            <div className="bg-blue-600 text-white px-4 py-3 flex justify-between items-center">
 
-                                    <h2 className="text-2xl md:text-3xl font-bold mt-2 text-gray-900">
-                                        {title || "Untitled Article"}
-                                    </h2>
+                                <span className="font-semibold text-sm">
+                                    👁 Live Preview
+                                </span>
 
-                                </div>
-
-                                <article className="markdown-preview">
-
-                                    <ReactMarkdown
-                                        remarkPlugins={[remarkGfm]}
-                                        components={{
-                                            h1: ({ children }) => (
-                                                <h1 className="text-3xl font-bold mt-8 mb-4 text-gray-900">
-                                                    {children}
-                                                </h1>
-                                            ),
-
-                                            h2: ({ children }) => (
-                                                <h2 className="text-2xl font-bold mt-7 mb-3 text-gray-900">
-                                                    {children}
-                                                </h2>
-                                            ),
-
-                                            h3: ({ children }) => (
-                                                <h3 className="text-xl font-bold mt-6 mb-3 text-gray-900">
-                                                    {children}
-                                                </h3>
-                                            ),
-
-                                            p: ({ children }) => (
-                                                <p className="text-gray-700 leading-8 mb-5">
-                                                    {children}
-                                                </p>
-                                            ),
-
-                                            ul: ({ children }) => (
-                                                <ul className="list-disc pl-7 mb-5 space-y-2 text-gray-700">
-                                                    {children}
-                                                </ul>
-                                            ),
-
-                                            ol: ({ children }) => (
-                                                <ol className="list-decimal pl-7 mb-5 space-y-2 text-gray-700">
-                                                    {children}
-                                                </ol>
-                                            ),
-
-                                            li: ({ children }) => (
-                                                <li className="pl-1">
-                                                    {children}
-                                                </li>
-                                            ),
-
-                                            strong: ({ children }) => (
-                                                <strong className="font-bold text-gray-900">
-                                                    {children}
-                                                </strong>
-                                            ),
-
-                                            em: ({ children }) => (
-                                                <em className="italic">
-                                                    {children}
-                                                </em>
-                                            ),
-
-                                            a: ({ href, children }) => (
-                                                <a
-                                                    href={href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="text-blue-600 underline hover:text-blue-800"
-                                                >
-                                                    {children}
-                                                </a>
-                                            ),
-
-                                            blockquote: ({ children }) => (
-                                                <blockquote className="border-l-4 border-blue-500 pl-5 py-2 my-5 bg-blue-50 text-gray-600 rounded-r-lg">
-                                                    {children}
-                                                </blockquote>
-                                            ),
-
-                                            code: ({ className, children, ...props }) => {
-                                                const match = /language-(\w+)/.exec(className || "");
-
-                                                return match ? (
-                                                    <SyntaxHighlighter
-                                                        language={match[1]}
-                                                        style={oneDark}
-                                                        PreTag="div"
-                                                        className="rounded-xl my-5"
-                                                    >
-                                                        {String(children).replace(/\n$/, "")}
-                                                    </SyntaxHighlighter>
-                                                ) : (
-                                                    <code
-                                                        className="bg-gray-100 text-pink-600 px-1.5 py-1 rounded text-sm font-mono"
-                                                        {...props}
-                                                    >
-                                                        {children}
-                                                    </code>
-                                                );
-                                            },
-
-                                            hr: () => (
-                                                <hr className="my-8 border-gray-200" />
-                                            ),
-                                        }}
-                                    >
-                                        {content || "Your preview will appear here..."}
-                                    </ReactMarkdown>
-
-                                </article>
+                                <span className="text-xs text-blue-100">
+                                    Preview
+                                </span>
 
                             </div>
 
-                        )}
+                            <div className="min-h-125 max-h-162.5 overflow-y-auto p-5 md:p-6 bg-white">
+
+                                <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 wrap-break-word">
+                                    {title || "Untitled Article"}
+                                </h1>
+
+                                {coverImage && (
+                                    <img
+                                        src={coverImage}
+                                        alt="Article cover"
+                                        className="w-full h-48 object-cover rounded-xl mb-6"
+                                    />
+                                )}
+
+                                {content ? (
+
+                                    <article className="prose prose-slate max-w-none wrap-break-word">
+
+                                        <ReactMarkdown
+                                            remarkPlugins={[remarkGfm]}
+                                            components={{
+
+                                                code: ({ className, children, ...props }) => {
+
+                                                    const match = /language-(\w+)/.exec(
+                                                        className || ""
+                                                    );
+
+                                                    return match ? (
+
+                                                        <SyntaxHighlighter
+                                                            language={match[1]}
+                                                            style={oneDark}
+                                                            PreTag="div"
+                                                            className="rounded-xl"
+                                                        >
+                                                            {String(children).replace(/\n$/, "")}
+                                                        </SyntaxHighlighter>
+
+                                                    ) : (
+
+                                                        <code
+                                                            className="bg-gray-100 text-pink-600 px-1.5 py-1 rounded text-sm font-mono"
+                                                            {...props}
+                                                        >
+                                                            {children}
+                                                        </code>
+
+                                                    );
+                                                },
+
+                                                a: ({ href, children }) => (
+                                                    <a
+                                                        href={href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="text-blue-600 underline"
+                                                    >
+                                                        {children}
+                                                    </a>
+                                                ),
+
+                                            }}
+                                        >
+                                            {content}
+                                        </ReactMarkdown>
+
+                                    </article>
+
+                                ) : (
+
+                                    <p className="text-gray-400 italic text-center py-20">
+                                        Your article preview will appear here...
+                                    </p>
+
+                                )}
+
+                            </div>
+
+                        </div>
 
                     </div>
 
-                    {/* STATUS */}
+                    {/* PUBLISHING STATUS */}
                     <div className="mb-6">
 
                         <label className="block font-semibold mb-2">
@@ -419,13 +406,13 @@ console.log("Hello Developers!");
                     {/* ERROR */}
                     {error && (
 
-                        <p className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-5">
+                        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-5">
                             {error}
-                        </p>
+                        </div>
 
                     )}
 
-                    {/* SUBMIT */}
+                    {/* BUTTONS */}
                     <div className="flex flex-wrap gap-3">
 
                         <button
