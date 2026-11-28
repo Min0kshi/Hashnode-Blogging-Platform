@@ -1,190 +1,154 @@
 import { Link } from "react-router-dom";
 
 const Footer = () => {
-    const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
 
-    return (
-        <footer className="relative mt-20 overflow-hidden border-t border-slate-200 bg-white">
+  return (
+    <footer className="bg-slate-950 text-slate-300">
 
-            {/* Decorative Background */}
-            <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
+      <div className="max-w-7xl mx-auto px-6 md:px-10 pt-14 pb-8">
 
-            <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-16 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
 
-                {/* Main Footer */}
-                <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* BRAND */}
+          <div>
+            <Link to="/" className="flex items-center gap-3 mb-4">
+              <div className="bg-blue-600 p-3 rounded-xl text-white font-bold">
+                H
+              </div>
 
-                    {/* Branding */}
-                    <div className="lg:col-span-2">
+              <span className="text-2xl font-bold text-white">
+                Hashnode
+              </span>
+            </Link>
 
-                        <Link
-                            to="/"
-                            className="group inline-flex items-center gap-3"
-                        >
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 text-xl font-black text-white shadow-lg shadow-blue-100 transition duration-300 group-hover:rotate-6">
-                                H
-                            </div>
+            <p className="text-sm leading-7 text-slate-400 max-w-xs">
+              A community where developers share knowledge,
+              publish articles, and grow together.
+            </p>
 
-                            <span className="text-2xl font-extrabold tracking-tight text-slate-900">
-                                Hashnode<span className="text-blue-600">.</span>
-                            </span>
-                        </Link>
+            <div className="flex gap-3 mt-6">
 
-                        <p className="mt-6 max-w-sm text-sm leading-7 text-slate-500">
-                            A developer-first publishing community.
-                            Share your knowledge, publish technical
-                            articles and connect with developers.
-                        </p>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition"
+              >
+                GH
+              </a>
 
-                        <div className="mt-7 flex items-center gap-3">
-                            <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition"
+              >
+                in
+              </a>
 
-                            <span className="text-xs font-semibold text-slate-500">
-                                Built for developers, by developers.
-                            </span>
-                        </div>
-
-                    </div>
-
-                    {/* Platform Links */}
-                    <div>
-
-                        <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-slate-900">
-                            Platform
-                        </h3>
-
-                        <ul className="space-y-4 text-sm text-slate-500">
-
-                            <li>
-                                <Link
-                                    to="/"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Home
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    to="/tags"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Explore Topics
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    to="/dashboard"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Dashboard
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    to="/editor/new"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Write an Article
-                                </Link>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    {/* Account Links */}
-                    <div>
-
-                        <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-slate-900">
-                            Account
-                        </h3>
-
-                        <ul className="space-y-4 text-sm text-slate-500">
-
-                            <li>
-                                <Link
-                                    to="/login"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Login
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    to="/register"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Create Account
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    to="/settings"
-                                    className="transition hover:translate-x-1 hover:text-blue-600"
-                                >
-                                    Settings
-                                </Link>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                </div>
-
-                {/* CTA */}
-                <div className="my-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-blue-100 bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 p-7 sm:flex-row sm:items-center sm:p-10">
-
-                    <div>
-                        <h3 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                            Have something to share?
-                        </h3>
-
-                        <p className="mt-2 text-sm leading-6 text-slate-500">
-                            Start writing and share your knowledge
-                            with the developer community.
-                        </p>
-                    </div>
-
-                    <Link
-                        to="/editor/new"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 px-6 py-3 font-bold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-                    >
-                        Start Writing
-                        <span>→</span>
-                    </Link>
-
-                </div>
-
-                {/* Bottom Footer */}
-                <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-7 text-center sm:flex-row sm:text-left">
-
-                    <p className="text-xs text-slate-400">
-                        © {currentYear} Hashnode Clone. All rights reserved.
-                    </p>
-
-                    <p className="text-xs font-medium text-slate-400">
-                        Made with <span className="text-red-500">♥</span> for the developer community.
-                    </p>
-
-                    <Link
-                        to="/"
-                        className="text-xs font-semibold text-blue-600 transition hover:text-blue-800"
-                    >
-                        Back to top ↑
-                    </Link>
-
-                </div>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition"
+              >
+                X
+              </a>
 
             </div>
+          </div>
 
-        </footer>
-    );
+          {/* EXPLORE */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-5">
+              Explore
+            </h3>
+
+            <ul className="space-y-3 text-sm">
+              <li><Link to="/" className="hover:text-blue-400">Home</Link></li>
+              <li><Link to="/tags" className="hover:text-blue-400">Explore Tags</Link></li>
+              <li><Link to="/login" className="hover:text-blue-400">Sign In</Link></li>
+              <li><Link to="/register" className="hover:text-blue-400">Create Account</Link></li>
+            </ul>
+          </div>
+
+          {/* RESOURCES */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-5">
+              Resources
+            </h3>
+
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noreferrer" className="hover:text-blue-400">
+                  Documentation
+                </a>
+              </li>
+
+              <li>
+                <a href="https://github.com/" target="_blank" rel="noreferrer" className="hover:text-blue-400">
+                  GitHub
+                </a>
+              </li>
+
+              <li>
+                <a href="https://stackoverflow.com/" target="_blank" rel="noreferrer" className="hover:text-blue-400">
+                  Community
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* COMMUNITY */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-5">
+              Keep Learning
+            </h3>
+
+            <p className="text-sm text-slate-400 leading-6 mb-4">
+              Keep exploring new ideas, sharing your knowledge,
+              and growing as a developer.
+            </p>
+
+            <Link
+              to="/register"
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg text-sm font-semibold transition"
+            >
+              Join the Community →
+            </Link>
+          </div>
+
+        </div>
+
+        {/* BOTTOM FOOTER */}
+        <div className="border-t border-slate-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+
+          <p className="text-sm text-slate-500 text-center">
+            © {currentYear} Hashnode. All rights reserved.
+          </p>
+
+          <p className="text-sm text-slate-500">
+            Made with <span className="text-red-500">♥</span> for developers
+          </p>
+
+          <button
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition"
+          >
+            ↑ Back to top
+          </button>
+
+        </div>
+
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
+import ThemeToggle from "./ThemeToggle";
+
 
 const Navbar = () => {
     const { user, isAuthenticated, logout } = useAuth();
@@ -123,7 +125,7 @@ const Navbar = () => {
                             >
                                 Logout
                             </button>
-
+<ThemeToggle />
                         </>
                     ) : (
                         <>

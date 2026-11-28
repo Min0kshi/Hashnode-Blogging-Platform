@@ -15,11 +15,11 @@ const Feed = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Pagination states
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+    const [retryKey, setRetryKey] = useState(0);
 
-    // Fetch articles
+    // FETCH POSTS
     useEffect(() => {
         const fetchPosts = async () => {
             setLoading(true);
@@ -60,9 +60,9 @@ const Feed = () => {
 
         fetchPosts();
 
-    }, [searchQuery, currentPage]);
+    }, [searchQuery, currentPage, retryKey]);
 
-    // Search articles
+    // SEARCH
     const handleSearch = (e) => {
         e.preventDefault();
 
@@ -70,20 +70,19 @@ const Feed = () => {
         setSearchQuery(searchTerm.trim());
     };
 
-    // Clear search
+    // CLEAR SEARCH
     const clearSearch = () => {
         setSearchTerm("");
         setSearchQuery("");
         setCurrentPage(1);
     };
 
-    // Retry loading
+    // RETRY
     const retryFetch = () => {
-        setError("");
-        setCurrentPage((prev) => prev);
+        setRetryKey((prev) => prev + 1);
     };
 
-    // Featured article only on first page
+    // FEATURED POST
     const featuredPost =
         !searchQuery && currentPage === 1 ? posts[0] : null;
 
@@ -97,14 +96,17 @@ const Feed = () => {
             {/* NAVBAR */}
             <Navbar />
 
-            {/* HERO SECTION */}
+            {/* ================= HERO SECTION ================= */}
+
             <section className="relative overflow-hidden bg-slate-950 text-white">
 
-                <div className="absolute inset-0 opacity-20">
+                {/* BACKGROUND GLOW */}
 
-                    <div className="absolute -top-32 -right-20 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+                <div className="absolute inset-0 opacity-30 pointer-events-none">
 
-                    <div className="absolute -bottom-32 -left-20 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+                    <div className="absolute -top-32 -right-20 w-96 h-96 bg-blue-600 rounded-full blur-[120px]"></div>
+
+                    <div className="absolute -bottom-32 -left-20 w-96 h-96 bg-purple-600 rounded-full blur-[120px]"></div>
 
                 </div>
 
@@ -130,7 +132,9 @@ const Feed = () => {
 
                             Share your
 
-                            <span className="text-blue-400"> ideas.</span>
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">
+                                {" "}ideas.
+                            </span>
 
                         </h1>
 
@@ -146,14 +150,14 @@ const Feed = () => {
 
                             <Link
                                 to="/tags"
-                                className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3.5 rounded-xl font-semibold transition"
+                                className="bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-xl font-semibold shadow-lg shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300"
                             >
                                 Explore Topics →
                             </Link>
 
                             <Link
                                 to="/register"
-                                className="border border-slate-600 hover:bg-white/10 text-white px-7 py-3.5 rounded-xl font-semibold transition"
+                                className="border border-slate-600 hover:border-blue-400 hover:bg-white/10 text-white px-7 py-3.5 rounded-xl font-semibold transition-all duration-300"
                             >
                                 Join Community
                             </Link>
@@ -163,6 +167,7 @@ const Feed = () => {
                     </div>
 
                     {/* HERO STATS */}
+
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-2xl mt-16 border-t border-slate-700 pt-8">
 
                         <div>
@@ -207,7 +212,8 @@ const Feed = () => {
 
             </section>
 
-            {/* SEARCH SECTION */}
+            {/* ================= SEARCH SECTION ================= */}
+
             <section className="max-w-7xl mx-auto w-full px-6 -mt-8 relative z-10">
 
                 <form
@@ -233,7 +239,7 @@ const Feed = () => {
 
                     <button
                         type="submit"
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition"
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition-all duration-300"
                     >
                         Search Articles
                     </button>
@@ -242,10 +248,12 @@ const Feed = () => {
 
             </section>
 
-            {/* MAIN CONTENT */}
+            {/* ================= MAIN CONTENT ================= */}
+
             <main className="max-w-7xl mx-auto w-full px-6 py-16 grow">
 
                 {/* SECTION HEADING */}
+
                 <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
 
                     <div>
@@ -297,6 +305,7 @@ const Feed = () => {
                 </div>
 
                 {/* LOADING STATE */}
+
                 {loading && (
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -325,6 +334,7 @@ const Feed = () => {
                 )}
 
                 {/* ERROR STATE */}
+
                 {!loading && error && (
 
                     <div className="bg-red-50 border border-red-200 text-red-700 p-6 rounded-2xl text-center">
@@ -349,6 +359,7 @@ const Feed = () => {
                 )}
 
                 {/* EMPTY STATE */}
+
                 {!loading && !error && posts.length === 0 && (
 
                     <div className="bg-white border rounded-2xl p-16 text-center">
@@ -380,7 +391,8 @@ const Feed = () => {
 
                 )}
 
-                {/* FEATURED ARTICLE */}
+                {/* ================= FEATURED ARTICLE ================= */}
+
                 {!loading && !error && featuredPost && (
 
                     <section className="mb-14">
@@ -397,7 +409,7 @@ const Feed = () => {
 
                         </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
 
                             <div className="min-h-64 lg:min-h-96 bg-slate-200">
 
@@ -411,7 +423,7 @@ const Feed = () => {
 
                                 ) : (
 
-                                    <div className="w-full h-full min-h-64 flex items-center justify-center bg-linear-to-br from-blue-600 to-purple-700 text-white text-7xl font-bold">
+                                    <div className="w-full h-full min-h-64 flex items-center justify-center  bg-linear-to-r from-blue-600 to-purple-700 text-white text-7xl font-bold">
 
                                         {featuredPost.title?.charAt(0)}
 
@@ -430,7 +442,7 @@ const Feed = () => {
                                         <Link
                                             key={tag._id || tag.slug || tag}
                                             to={`/tag/${tag.slug || String(tag).toLowerCase()}`}
-                                            className="text-blue-600 bg-blue-50 px-3 py-1 rounded-full text-xs font-semibold"
+                                            className="text-blue-600 bg-blue-50 px-3 py-1 rounded-full text-xs font-semibold hover:bg-blue-100 transition"
                                         >
                                             #{tag.name || tag}
                                         </Link>
@@ -440,7 +452,9 @@ const Feed = () => {
                                 </div>
 
                                 <h3 className="text-2xl md:text-4xl font-bold text-slate-900 leading-tight">
+
                                     {featuredPost.title}
+
                                 </h3>
 
                                 <p className="text-gray-500 mt-5 leading-relaxed line-clamp-3">
@@ -470,9 +484,10 @@ const Feed = () => {
 
                                     <Link
                                         to={`/post/${featuredPost.slug}`}
-                                        className="bg-slate-900 hover:bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold transition"
+                                        className="inline-flex items-center gap-2  bg-linear-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-5 py-3 rounded-xl font-semibold shadow-md shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 whitespace-nowrap"
                                     >
                                         Read Article →
+
                                     </Link>
 
                                 </div>
@@ -485,7 +500,8 @@ const Feed = () => {
 
                 )}
 
-                {/* ALL ARTICLES */}
+                {/* ================= ALL ARTICLES ================= */}
+
                 {!loading && !error && remainingPosts.length > 0 && (
 
                     <section>
@@ -515,7 +531,8 @@ const Feed = () => {
 
                 )}
 
-                {/* PAGINATION */}
+                {/* ================= PAGINATION ================= */}
+
                 {!loading && !error && totalPages > 1 && (
 
                     <div className="flex flex-wrap justify-center items-center gap-5 mt-12">
@@ -546,27 +563,64 @@ const Feed = () => {
 
             </main>
 
-            {/* COMMUNITY CTA */}
-            <section className="bg-blue-600 text-white">
+            {/* ================= COMMUNITY CTA ================= */}
 
-                <div className="max-w-7xl mx-auto px-6 py-16 text-center">
+            <section className="relative overflow-hidden bg-slate-950 text-white">
 
-                    <h2 className="text-3xl md:text-4xl font-bold">
-                        Have something to share?
+                {/* BACKGROUND GLOW */}
+
+                <div className="absolute inset-0 pointer-events-none">
+
+                    <div className="absolute -top-32 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]"></div>
+
+                    <div className="absolute -bottom-32 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
+
+                </div>
+
+                <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-28 text-center">
+
+                    <span className="inline-block text-indigo-400 font-semibold text-sm uppercase tracking-[0.2em] mb-5">
+
+                        JOIN OUR DEVELOPER COMMUNITY
+
+                    </span>
+
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+
+                        Have something to{" "}
+
+                        <span className="text-transparent bg-clip-text  bg-linear-to-r from-indigo-400 via-blue-400 to-cyan-400">
+
+                            share?
+
+                        </span>
+
                     </h2>
 
-                    <p className="text-blue-100 mt-4 max-w-xl mx-auto">
+                    <p className="text-slate-400 mt-6 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
 
                         Turn your knowledge into articles and inspire
                         other developers in the community.
+                        Share your ideas, experiences and creativity.
 
                     </p>
 
                     <Link
                         to="/register"
-                        className="inline-block mt-8 bg-white text-blue-700 px-8 py-3.5 rounded-xl font-bold hover:bg-blue-50 transition"
+                        className="inline-flex items-center gap-3 mt-10
+                        b bg-linear-to-r from-indigo-600 to-blue-600
+                        text-white px-9 py-4 rounded-xl font-bold
+                        shadow-lg shadow-indigo-500/30
+                        hover:from-indigo-500 hover:to-blue-500
+                        hover:shadow-indigo-500/50
+                        hover:-translate-y-1
+                        transition-all duration-300"
                     >
-                        Start Writing Today →
+
+                        Start Writing Today
+
+                        <span className="text-xl">→</span>
+
                     </Link>
 
                 </div>
@@ -574,6 +628,7 @@ const Feed = () => {
             </section>
 
             {/* FOOTER */}
+
             <Footer />
 
         </div>
