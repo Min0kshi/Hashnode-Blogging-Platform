@@ -204,8 +204,7 @@ Open the local URL displayed in your terminal.
 Full Stack Developer | MERN Stack Developer
 
 - GitHub: https://github.com/Min0kshi
-- LinkedIn:https//www.linkedin.com/in/minakshi-chhetri-8a2b85219
-
+- LinkedIn: https://www.linkedin.com/in/minakshi-8a2b85219 
 ## 📄 License
 
 This project was developed for educational and learning purposes.
